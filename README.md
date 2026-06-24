@@ -137,7 +137,8 @@ docker compose run --rm vlm_inference /bin/bash
 
 컨테이너 내부에서 `trtllm/fetch_and_build.sh`를 실행합니다.  
 ViT+MLP1 → TRT FP16, LLM → W8A8 SmoothQuant TRT-LLM 순서로 자동 빌드됩니다.
-
+- **Prompt는 학습과 동일해야 합니다.** 학습 레포의 `--prompt` 값과 추론 시 `--task` / `--output-mode`가 일치하는지 확인하세요.
+- **Prompt는 학습 모델별로 고정해야 합니다.** 학습 시 사용한 prompt를, 추론 시 입력 이미지가 바뀌더라도 동일하게 유지하여 사용해야 합니다.
 ```bash
 # 컨테이너 내부에서
 cd /workspace

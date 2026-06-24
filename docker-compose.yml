@@ -1,0 +1,22 @@
+services:
+  vlm_inference:
+    build: .
+    image: vlm_dev_camera:latest
+    container_name: vlm_inference
+    runtime: nvidia
+    ipc: host
+    privileged: true
+    network_mode: host
+    stdin_open: true
+    tty: true
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - XAUTHORITY=/root/.Xauthority
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - /home/watt/.Xauthority:/root/.Xauthority:ro
+      - /home/watt/vlm_invoice_inference:/workspace
+      - /opt/ros:/opt/ros
+      - /dev:/dev
